@@ -2,6 +2,8 @@
 
 #include "uitls.h"
 
+#include <cassert>
+
 using namespace ImmGraphics;
 
 MemoryDevice::MemoryDevice()

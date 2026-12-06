@@ -41,17 +41,17 @@ int main()
 {
     Window* window = Window::GenerateWindow(606, 329);
     ShaderPipeline* pipeline = new ShaderPipeline;
-    pipeline->SetShader(new PhongShader);
+    PhongShader* shader = new PhongShader;
+    pipeline->SetShader(shader);
 
-    Renderer renderer(window->getDevice());
-    renderer.AddPipeline(pipeline);
+    Renderer renderer;
 
     window->Show();
 
     SubmitObjects(renderer);
 
     BEGIN_TIMER(Render plane)
-        renderer.Render();
+        renderer.Render(window->getDevice(), pipeline);
     END_TIMER()
 
         window->Draw();
@@ -62,6 +62,8 @@ int main()
         std::this_thread::sleep_for(1ms);
     }
 
+    delete shader;
+    delete pipeline;
     Window::DestroyWindow(window);
     return 0;
 }

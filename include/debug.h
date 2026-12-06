@@ -56,7 +56,8 @@
 #else
     #define DEBUG_Print(msg)
 
-    #define BEGIN_TIMER()
+    #define BEGIN_TIMER(title)
+    #define END_TIMER()
 
     #define BEGIN_TEST(name, func)
     #define END_TEST(name, func)

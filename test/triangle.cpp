@@ -4,6 +4,7 @@
 
 #include <cstdlib>
 #include <chrono>
+#include <memory>
 #include <thread>
 
 using namespace ImmGraphics;
