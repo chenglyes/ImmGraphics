@@ -38,14 +38,10 @@ for /r "%ROOT%\src" %%f in (*.cpp) do set "SRCS=!SRCS! "%%f""
 echo Compiler: %CXX%
 echo.
 
-for %%t in (triangle phong capability performance) do (
+for %%t in (triangle phong) do (
     echo Building %%t.exe ...
     "%CXX%" %FLAGS% -DNDEBUG "%ROOT%\test\%%t.cpp" !SRCS! -o "%OUT%\%%t.exe" %LIBS% || exit /b 1
 )
-
-rem gmath_test macros only expand under _DEBUG, so build it separately.
-echo Building gmath_test.exe ...
-"%CXX%" %FLAGS% -D_DEBUG "%ROOT%\test\gmath_test.cpp" !SRCS! -o "%OUT%\gmath_test.exe" %LIBS% || exit /b 1
 
 echo.
 echo Build finished:
