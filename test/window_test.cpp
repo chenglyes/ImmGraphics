@@ -14,7 +14,7 @@ public:
 
     virtual void StartPipeline(const VertexBuffer &vertices, const IndexBuffer &indices) override
     {
-        #pragma omp parallel for
+        // #pragma omp parallel for
         for (int i = 0; i < (int)indices.getSize(); i += 3)
         {
             size_t index0 = indices[static_cast<size_t>(i)];
